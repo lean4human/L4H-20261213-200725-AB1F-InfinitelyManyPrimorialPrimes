@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7029ee752d88f4de0974c04dcf62057efd363e95c38082e0fb0f8301a91a4083",
       "source": {
-        "revision": "f3485d4095b7f2186392feed43c7dac0c47791d3",
+        "revision": "9c13de8d610e662ad3ec4660ce718d6fe993feec",
         "path": "README.md",
-        "sha256": "5078b94fd0df49e03ebc3bf51521d18bc97f2e70cf4e2f9289a30d3ce86c254e",
+        "sha256": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750",
         "authors": [
           "Miklós Z. Horváth"
         ],
