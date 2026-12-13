@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_1=2 < p_2=3 < p_3=5 < \\cdots$ be the primes in increasing order. For $n \\ge 1$, set $P_n=\\prod_{i=1}^{n}p_i$, and set $P_0=1$ by the empty product convention.",
+      "id": "primorial",
+      "lean_fragment": "let primorial : ℕ → ℕ := fun n => (Finset.range n).prod (Nat.nth Nat.Prime)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct primes",
+      "id": "prime-values",
+      "lean_fragment": "Set.Infinite {q : ℕ | Nat.Prime q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_n+1$",
+      "id": "plus-sign",
+      "lean_fragment": "q = primorial n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_n-1$",
+      "id": "minus-sign",
+      "lean_fragment": "q + 1 = primorial n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many distinct primes that can be written as $P_n+1$ or $P_n-1$ for some $n \\in \\mathbb{N}_0$?",
+      "id": "infinitude-of-union",
+      "lean_fragment": "Set.Infinite {q : ℕ | Nat.Prime q ∧\n    ∃ n : ℕ, q = primorial n + 1 ∨ q + 1 = primorial n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c13de8d610e662ad3ec4660ce718d6fe993feec",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish that the two constructions together give infinitely many distinct primes. A disproof would establish that each construction gives only finitely many prime values.",
+      "credit": "Miklós Z. Horváth introduced the cited formal statement in Formal Conjectures in 2026. The first historical proposer is unconfirmed. Alan Borning and Harvey Dubner studied these numbers computationally. Chris K. Caldwell and Yves Gallot extended the searches and gave heuristic estimates.",
+      "motivation": "Multiplying the first several primes and then adding or subtracting one makes a number that none of those primes divides. The resulting number can still be composite. The question asks whether the two constructions together give infinitely many distinct primes.",
+      "statement": "Are there infinitely many distinct primes that can be written as $P_n+1$ or $P_n-1$ for some $n \\in \\mathbb{N}_0$?",
+      "title": "Are there infinitely many primorial primes?"
+    },
+    "zh": {
+      "contribution": "证明该命题即证明两种构造合起来能给出无穷多个不同的素数。否证该命题即证明每种构造都只给出有限多个素数。",
+      "credit": "Miklós Z. Horváth 于二〇二六年在 Formal Conjectures 中引入所引形式化陈述。历史上最早的提问者尚未确认。Alan Borning 和 Harvey Dubner 做过相关素性计算，Chris K. Caldwell 与 Yves Gallot 扩大了计算范围并给出启发式估计。",
+      "motivation": "把最小的若干个素数相乘，再加一或减一，所得数无法被乘积里的任何素数整除，但仍可能是合数。题目询问这两种构造合起来能否给出无穷多个不同的素数。",
+      "statement": "能写成 $P_n+1$ 或 $P_n-1$ 的互不相同的素数是否有无穷多个，其中 $n \\in \\mathbb{N}_0$？",
+      "title": "素数阶乘素数有无穷多个吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200725-AB1F-InfinitelyManyPrimorialPrimes",
+  "review_scope": {
+    "boundary_cases": "空积为一，正号产生二，负号产生零。积二的负号产生一。素性剔除零和一，正号的二照原文保留。",
+    "correspondence": {
+      "conclusion": "问题是该集合的无穷性。肯定答案可由冻结 Prop 的证明给出，否定答案可由其否定的证明给出。自然数子集的有限性是这里的否定方向。",
+      "correspondence": "固定上游的 Nat.kthPrimorial 和冻结积逐项相同，正号式由 Euclid 等式换写，负号式是同一自然数加法等式。对每个 q，将两个分支共同的素性条件提出，即得到冻结的成员判据，反向按实际成立的分支把见证放回原谓词即可。",
+      "definitions": "固定原文第 24 至 28 行给出初始 n 个素数的乘积和空积。第 49 至 66 行分别定义 Euclid 分支、Kummer 分支和两者的并。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L24-L28 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L49-L66",
+      "hypotheses": "候选 q 须为自然数中的素数。存在见证 n 为自然数，含零，无上限。素数序列按升序固定，空积依约为一。",
+      "reviewer": "site-review-Gkr8s6ef6X-pFYmAS7o2iRdBX4VvYJ-uoTEEkG6-8Kc",
+      "scope": "只对第 118 至 123 行的主问题给出对应。正号单列、负号单列以及合数题各有独立声明。有限报告、启发式和有限上界无法确立整个并集无穷或有限。",
+      "source_statement": "原题登记指定 Formal Conjectures 固定版第 118 至 123 行，原问是两符号并集中的素数是否无穷。原题用集合变量 q，冻结稿两种语言都明确询问互不相同的素数。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L123"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用自然数素性、素数枚举、有限积与集合无穷性。固定 Formal Conjectures 的声明和定义提供文本比对。KaTeX 0.19.1 严格渲染冻结稿和管理端英文、中文各七式，字段内容与各语言冻结段落一致。",
+    "domains": "候选值和见证下标都属于自然数。人读稿从一标记素数序列，Lean 从零枚举，而积的两种写法均准确取得前 n 项。",
+    "nonvacuity": "正号取零得到素数二，负号取二得到素数五。上游还给出合数二百零九和三万零三十一。这些例子核对成员判据有实际区分。",
+    "preparer": "site-publication-9c13de8d610e662ad3ec4660ce718d6fe993feec",
+    "reviewer": "site-review-Gkr8s6ef6X-pFYmAS7o2iRdBX4VvYJ-uoTEEkG6-8Kc",
+    "source_sha256": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750",
+    "target_digest": "7029ee752d88f4de0974c04dcf62057efd363e95c38082e0fb0f8301a91a4083"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miklós Z. Horváth"
+    ],
+    "locator": "Formal Conjectures, PrimorialPrime.lean, lines 24–28 and 49–66 for the definitions, and lines 118–123 for the main question.",
+    "path": "README.md",
+    "prior_credit": "Miklós Z. Horváth introduced the cited formal statement in 2026. The historical first proposer is unconfirmed. Alan Borning and Harvey Dubner are documented computational researchers on these forms. Chris K. Caldwell and Yves Gallot reported finite primality searches and heuristic estimates.",
+    "revision": "9c13de8d610e662ad3ec4660ce718d6fe993feec",
+    "sha256": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750"
+  },
+  "source_digest": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750",
+  "sources": {
+    "README.md": {
+      "sha256": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primorial : ℕ → ℕ := fun n => (Finset.range n).prod (Nat.nth Nat.Prime)\n  Set.Infinite {q : ℕ | Nat.Prime q ∧\n    ∃ n : ℕ, q = primorial n + 1 ∨ q + 1 = primorial n}\n",
+    "state": "preparing",
+    "target_digest": "7029ee752d88f4de0974c04dcf62057efd363e95c38082e0fb0f8301a91a4083"
+  },
+  "target_id": "proposition"
+}

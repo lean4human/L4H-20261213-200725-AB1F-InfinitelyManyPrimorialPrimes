@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于零时范围为空，乘积为一。n 等于一和二时，范围分别给出积二和积六，与固定定义中的对应等式相符。",
+      "clause": "primorial",
+      "conclusion": "冻结 Target 的局部定义逐点等于原问所用的 Nat.kthPrimorial。于是对每个 n，两种符号都作用于同一个 primorial 值。",
+      "definitions": "固定依赖中 Nat.kthPrimorial 的定义就是同一有限积。Nat.nth Nat.Prime 依升序从零开始枚举素数，首项是二，零下标对应稿中的 p₁。",
+      "dependencies": "Nat.nth Nat.Prime、Finset.range 与 Finset.prod 由 Mathlib 提供。固定上游的 Nat.kthPrimorial 和 Euclid 定义文本给出乘积及索引方式。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Euclid.lean#L30-L40",
+      "hypotheses": "素数序列由自然数的素性谓词确定，n 是项数。对每个正整数下标，定义取素数序列的初始 n 项，同时涵盖等于零的下标，且不需要另给素数表或上界。",
+      "nonvacuity": "该函数给所有自然数下标赋值。下标零、一、二、三分别给出积一、二、六、三十，可以直接用于核对两种符号的素数见证。",
+      "quantifiers": "每个自然数 n 都有对应的积。对固定 n，乘积恰取内层下标零至 n 减一，逐项对应稿中下标一至 n。",
+      "scope_and_credit": "这里的 primorial 按所取素数的项数编号。第 n 项素数处截断所得的乘积与之相同，另有空乘积。上游开头第 24 至 28 行用的正是这种定义。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L24-L28",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零和一由素性排除。二在 n 等于零时由正号取得。自然数域中的这些边界值与固定源中的小值检查相符。",
+      "clause": "prime-values",
+      "conclusion": "原定义是两个素数子集的并。将共同的素性条件提出，同时保留两种表示式的存在见证，得到冻结目标集合的成员条件。",
+      "definitions": "Nat.Prime q 就是原定义附在两种分支上的 q.Prime。Set.Infinite 作用于集合而非见证的序列，因此表达互不相同的素数有无穷多个。",
+      "dependencies": "原文第 55 至 66 行分别定义两类素数并取并集，第 68 至 75 行给出可直接核算的成员。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L55-L75",
+      "hypotheses": "q 必须同时满足素性和至少一种表示式。素数条件位于析取之外，因此正号和负号分支均须满足素性。",
+      "nonvacuity": "源文件中的二和五与两种分支的定义相容，分别可由积一加一及积六减一得到。每个例子都实际满足素性。",
+      "quantifiers": "外层集合按自然数 q 的值计数，每个值只计一次。每个进入集合的 q 再独立寻找一个自然数下标作为见证。",
+      "scope_and_credit": "固定原文中的素性条件施加于相邻数整个值。欧几里得论证中大于末项素数的素因子，以及有限搜索得到的数值，都只支撑各自的结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n 为零时，正号分支得到二，正是固定源第 55 至 58 行显式允许的 E₀。取 n 为一时得到三。",
+      "clause": "plus-sign",
+      "conclusion": "若冻结式的正号成立，同一 n 给出一个 prime Euclid number。反向利用同一加法等式，将原正号见证直接转回冻结式。",
+      "definitions": "固定源第 49 至 53 行把 Euclid n 改写成 Nat.kthPrimorial n 加一。其定义中常数一写在左侧，交换加法后与冻结式一致。",
+      "dependencies": "Euclid 的固定定义和同文件中单独的正号无穷性提问提供比较依据。冻结目标定义本身只用 Mathlib 的有限积、自然数和加法。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Euclid.lean#L30-L40",
+      "hypotheses": "自然数 n 允许取零。无论 n 取何值，q 仍须通过两个符号分支共用的 Nat.Prime 检验。",
+      "nonvacuity": "由前三个素数的积三十可得到素数三十一。积三万零三十加一可被五十九整除，说明表示式和素性是两项条件。",
+      "quantifiers": "对固定候选素数，正号分支只要求存在一个非负自然数 n，使候选值等于初始 n 个素数的乘积加一。",
+      "scope_and_credit": "这是两符号原问中的 Euclid 分支。单独的正号无穷性若成立，则并集无穷。该正号问题在原文主问题旁另有定位。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L123",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零时负号候选是零，n 为一时是一，两者因素性条件被排除。n 为二时负号候选是五，为实际成员。",
+      "clause": "minus-sign",
+      "conclusion": "负号见证由同一个 n 在原声明与冻结式之间逐点转换。候选集因此保留所有且仅有满足素性和该表示的 Kummer 数。",
+      "definitions": "原 IsKummerPrimorialPrime 已把减一表为 q 加一等于 Nat.kthPrimorial n。初始积恒大于等于一，所以在自然数上移项与稿中的减一双向等价。",
+      "dependencies": "固定源第 60 至 62 行直接采用自然数加一等式，第 68 至 87 行的正例和合数例与这一读法一致。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L60-L87",
+      "hypotheses": "q 属于自然数域，并在选用负号时仍须通过 Nat.Prime 条件。分支无需新增 n 的正性条件。",
+      "nonvacuity": "初始积六和三十分别给出负号素数五和二十九。积二百一十减一为二百零九，因可分解为十一乘十九而不入集合。",
+      "quantifiers": "对固定候选素数，负号分支只要求存在一个非负自然数 n。这个见证取决于 q，与其他候选素数的下标无关。",
+      "scope_and_credit": "这是两符号原问中的 Kummer 分支。第 125 至 129 行另问 是否有无穷多个 Kummer 素数，所问无穷性只涵盖负号。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L125-L129",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空积的一对相邻候选为二和零，前者纳入而后者由素性剔除。没有对 q 或 n 施加计算上界，有限范围的例子保持其局部含义。",
+      "clause": "infinitude-of-union",
+      "conclusion": "两集合逐点同成员，所以无穷性双向等价。并集无穷当且仅当至少一个分支无穷，因两个有限集合的并仍有限。目标的否定等价于并集有限，也等价于两个分支均有限。",
+      "definitions": "把上游两种谓词展开后，将共同条件 q.Prime 提出，再把存在量词移到析取外。两步都可逆，任一方向沿用实际成立分支的同一个 n。",
+      "dependencies": "第 121 至 123 行的开放声明用于确定比较的命题。对应关系由两个分支的定义和逐点等价给出，无需将源码中的占位证明作为前提。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L123",
+      "hypotheses": "素数序列和空积已由定义确定，目标无额外前提或变化参数。两种符号用析取连接，每个成员满足至少一种表示即可。",
+      "nonvacuity": "集合确有成员，固定源的小值见证与冻结式相符。任意有限清单同时容许未来有更多成员或仅有有限多个成员，因此清单不解决无穷性。",
+      "quantifiers": "集合的候选 q 和见证 n 都在自然数中。对每个成员先施加素性，再存在某个 n 使一个分支成立。最外层量化性质是不同 q 的集合无穷。",
+      "scope_and_credit": "固定版把该并集的素数无穷性列为数论开放问题。正号和负号单列问题，以及第 131 至 149 行的合数问题，各有自己的完整范围。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L149",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "352a548a9eea210858081be14187d01b55d67f7db545fb162f0b8444ebaf0050",
+  "repository": "lean4human/L4H-20261213-200725-AB1F-InfinitelyManyPrimorialPrimes",
+  "reviewer_operation": "site-review-Gkr8s6ef6X-pFYmAS7o2iRdBX4VvYJ-uoTEEkG6-8Kc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原题登记的固定提交为 9bc65daced6ad17f08f3fada894af359ce75c38b，本地上游文件的 Git blob 为 5d1fd6a0349e433b6b1e7c29b8a7fb5460347182，与登记一致。第 118 至 119 行问两符号的素数是否无穷，第 121 至 123 行把问题写成自然数 q 的素数值集合无穷。第 24 至 28 行定义初始素数乘积并注明空积，第 49 至 66 行给出成员判据。将两个分支改成同一乘积、提出共同素性条件，再把存在见证合入析取，逐个 q 得到双向等价。故同一闭合 Prop 的证明或否证完整回答原问。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L123\n\n固定稿与同一修订的管理端中英文题名、题面、假设和来源逐字段一致，Lean 输入字节与目标摘要相符。用指定 KaTeX 0.19.1 的严格模式渲染过实际题面与假设。英文和中文各有七个公式，冻结稿和管理端译文都渲染出 HTML 与 MathML。域、下标、空积、两个符号及析取文字均对应 Lean。\n\n来源登记把 Horváth 归为这条形式化声明的引入者，并保留历史首提者未确认。引入补丁的作者和时间为 Miklós Z. Horváth、2026 年 11 月 23 日，固定版于 2026 年 12 月 12 日仍在第 31 至 33 行明记开放，并在第 120 行标 research open、question、AMS 11。管理端的开放问题和数论标签相符。经典名题作为集合标签可由早期相关计算、公开数列表与长期公开提问的记录交叉支持。https://github.com/google-deepmind/formal-conjectures/commit/f9b3868d5ca994a7bf95039bcec05338c0c21e2f https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L24-L42 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/PrimorialPrime.lean#L118-L123\n\nBorning 1972 年和 Dubner 1987 年的书目支持计算研究归功。Caldwell 与 Gallot 的论文题名为 On the primality of n! ± 1 and 2 × 3 × 5 × ⋯ × p ± 1，刊于 Mathematics of Computation 第 71 卷第 237 期。Prime Pages 的书目与 Meštrović 的固定综述参考文献第 49 项都记期刊年 2002、页 441–448，和管理端一致。Crossref 的页码字段记为 441–449。同一期下一篇论文的起页是 449，第 441 页的摘要定位与两种索引均相容。摘要所述是有限搜索和启发式估计。https://t5k.org/references/refs.cgi?raw=CG2000 https://arxiv.org/pdf/1202.3670v4 https://api.crossref.org/works/10.1090/s0025-5718-01-01315-1\n\nOEIS A228486 的第 18 版 NAME 与 DATA 明确覆盖两符号，数据含二与五。A018239 和 A057705 分别覆盖正号与负号。三个数列的定义或已列成员均不回答两符号值集的无穷性。管理端开放状态引文与两条背景引文的角色符合材料可支持的范围。https://oeis.org/A228486/internal https://oeis.org/A018239/internal https://oeis.org/A057705/internal",
+  "source_digest": "ef3f464b44a8ca66ac0ea3c6f1331c3d043487aa71f2115702893625f6ae0750",
+  "target_id": "proposition"
+}
