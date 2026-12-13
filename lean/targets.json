@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200725-AB1F-InfinitelyManyPrimorialPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7029ee752d88f4de0974c04dcf62057efd363e95c38082e0fb0f8301a91a4083",
+      "source": {
+        "revision": "f3485d4095b7f2186392feed43c7dac0c47791d3",
+        "path": "README.md",
+        "sha256": "5078b94fd0df49e03ebc3bf51521d18bc97f2e70cf4e2f9289a30d3ce86c254e",
+        "authors": [
+          "Miklós Z. Horváth"
+        ],
+        "locator": "Formal Conjectures, PrimorialPrime.lean, lines 24–28 and 49–66 for the definitions, and lines 118–123 for the main question.",
+        "prior_credit": "Miklós Z. Horváth introduced the cited formal statement in 2026. The historical first proposer is unconfirmed. Alan Borning and Harvey Dubner are documented computational researchers on these forms. Chris K. Caldwell and Yves Gallot reported finite primality searches and heuristic estimates."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many distinct primes that can be written as $P_n+1$ or $P_n-1$ for some $n \\in \\mathbb{N}_0$?",
+          "title": "Are there infinitely many primorial primes?",
+          "value": "This formulation makes a single question of the two signs. It gives a precise target for proving the set of such primes infinite or proving it finite."
+        },
+        "zh": {
+          "statement": "能写成 $P_n+1$ 或 $P_n-1$ 的互不相同的素数是否有无穷多个，其中 $n \\in \\mathbb{N}_0$？",
+          "title": "素数阶乘素数有无穷多个吗？",
+          "value": "形式化将两种符号统一到同一个集合，使证明该集合无穷或证明它有限都有明确的目标。"
+        }
+      }
+    }
+  }
 }
